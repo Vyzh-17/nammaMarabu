@@ -34,19 +34,19 @@ export default function AdminUsersPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif text-2xl font-bold text-stone-900">User Management</h2>
-        <div className="flex gap-2">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           <input
             type="text"
             placeholder="Search name or email..."
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && load()}
-            className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs"
+            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:w-auto sm:py-1.5"
           />
           <select
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs"
+            className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:w-auto sm:py-1.5"
           >
             <option value="all">All Roles</option>
             <option value="customer">Customers</option>

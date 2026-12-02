@@ -138,8 +138,8 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <div className="mx-auto max-w-7xl space-y-8 px-3.5 py-5 sm:space-y-12 sm:px-6 sm:py-8">
+      <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
         {/* Image Gallery */}
         <div className="space-y-3 lg:col-span-6">
           <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
@@ -188,11 +188,11 @@ export default function ProductDetailPage() {
           </div>
 
           <div>
-            <h1 className="font-serif text-3xl font-bold text-stone-900">
+            <h1 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
               {product.translated_name}
             </h1>
-            <div className="mt-2 flex items-center gap-4">
-              <span className="text-3xl font-bold text-terracotta">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="text-2xl font-bold text-terracotta sm:text-3xl">
                 ₹{Number(product.price || 0).toLocaleString('en-IN')}
               </span>
               <span className="flex items-center gap-1 text-sm font-semibold text-amber-900">
@@ -244,56 +244,63 @@ export default function ProductDetailPage() {
           </Card>
 
           {/* Quantity & Cart / Buy Now */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center rounded-xl border border-stone-300 bg-white">
+          <div className="space-y-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:space-y-0">
+            <div className="flex items-center justify-between gap-3 sm:justify-start">
+              <div className="flex items-center rounded-xl border border-stone-300 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className="min-h-[42px] px-3.5 py-2 text-sm font-bold text-stone-700"
+                >
+                  -
+                </button>
+                <span className="px-3 text-sm font-semibold">{quantity}</span>
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.min(product.stock_quantity || 1, q + 1))}
+                  className="min-h-[42px] px-3.5 py-2 text-sm font-bold text-stone-700"
+                >
+                  +
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-3 py-2 text-sm font-bold text-stone-700"
+                onClick={() => toggleWishlist(product.id)}
+                className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 sm:order-last ${
+                  isSaved
+                    ? 'border-rose-200 bg-rose-50 text-rose-600'
+                    : 'border-stone-300 bg-white text-stone-700 hover:bg-sand'
+                }`}
+                aria-label="Wishlist"
               >
-                -
-              </button>
-              <span className="px-3 text-sm font-semibold">{quantity}</span>
-              <button
-                type="button"
-                onClick={() => setQuantity((q) => Math.min(product.stock_quantity || 1, q + 1))}
-                className="px-3 py-2 text-sm font-bold text-stone-700"
-              >
-                +
+                <Heart className={`h-5 w-5 ${isSaved ? 'fill-current' : ''}`} />
+                <span className="text-xs font-semibold sm:hidden">
+                  {isSaved ? 'Saved' : 'Save'}
+                </span>
               </button>
             </div>
 
-            <Button
-              onClick={handleAddToCart}
-              disabled={!product.is_available || product.stock_quantity < 1}
-              className="flex-1 py-3"
-            >
-              <ShoppingBag className="h-4 w-4" />
-              <span>Add to Cart</span>
-            </Button>
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-1 sm:gap-3">
+              <Button
+                onClick={handleAddToCart}
+                disabled={!product.is_available || product.stock_quantity < 1}
+                className="min-h-[44px] flex-1 py-3"
+              >
+                <ShoppingBag className="h-4 w-4" />
+                <span>Add to Cart</span>
+              </Button>
 
-            <Button
-              variant="secondary"
-              onClick={handleBuyNow}
-              disabled={!product.is_available || product.stock_quantity < 1}
-              className="flex-1 py-3"
-            >
-              <Zap className="h-4 w-4" />
-              <span>Buy Now</span>
-            </Button>
-
-            <button
-              type="button"
-              onClick={() => toggleWishlist(product.id)}
-              className={`rounded-xl border p-3 ${
-                isSaved
-                  ? 'border-rose-200 bg-rose-50 text-rose-600'
-                  : 'border-stone-300 bg-white text-stone-700 hover:bg-sand'
-              }`}
-              aria-label="Wishlist"
-            >
-              <Heart className={`h-5 w-5 ${isSaved ? 'fill-current' : ''}`} />
-            </button>
+              <Button
+                variant="secondary"
+                onClick={handleBuyNow}
+                disabled={!product.is_available || product.stock_quantity < 1}
+                className="min-h-[44px] flex-1 py-3"
+              >
+                <Zap className="h-4 w-4" />
+                <span>Buy Now</span>
+              </Button>
+            </div>
           </div>
 
           {/* Artisan Profile & Story Snippet */}

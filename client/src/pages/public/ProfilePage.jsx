@@ -82,16 +82,16 @@ export default function ProfilePage() {
   const tabs = isArtisan ? artisanTabs : customerTabs;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-8">
       {/* Normal Unified Profile Header */}
-      <Card className="p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
-            <label className="group relative cursor-pointer" title="Change profile photo">
+      <Card className="p-4 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-5">
+          <div className="flex items-center gap-3.5 sm:gap-4">
+            <label className="group relative shrink-0 cursor-pointer" title="Change profile photo">
               <img
                 src={profile?.avatar_url || DEFAULT_AVATAR_IMAGE}
                 alt={profile?.full_name}
-                className="h-20 w-20 rounded-2xl border border-stone-200 object-cover"
+                className="h-16 w-16 rounded-2xl border border-stone-200 object-cover sm:h-20 sm:w-20"
               />
               <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-stone-950/50 text-[10px] font-semibold text-white opacity-0 transition group-hover:opacity-100">
                 Change
@@ -100,8 +100,8 @@ export default function ProfilePage() {
             </label>
 
             <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="font-serif text-3xl font-bold text-stone-900">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <h1 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
                   {profile?.full_name}
                 </h1>
                 {isArtisan && artisanProfile && (
@@ -182,13 +182,13 @@ export default function ProfilePage() {
         </div>
 
         {/* Clean Horizontal Profile Tabs */}
-        <div className="mt-6 flex flex-wrap gap-1.5 border-t border-stone-200 pt-4">
+        <div className="no-scrollbar mt-5 flex flex-nowrap gap-1.5 overflow-x-auto border-t border-stone-200 pt-3.5 sm:mt-6 sm:flex-wrap sm:pt-4">
           {tabs.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => switchTab(id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 activeTab === id
                   ? 'bg-stone-900 text-white shadow-sm'
                   : 'text-stone-600 hover:bg-sand hover:text-stone-900'

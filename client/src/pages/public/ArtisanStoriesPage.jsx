@@ -17,13 +17,13 @@ export default function ArtisanStoriesPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl space-y-6 px-3.5 py-6 sm:space-y-8 sm:px-6 sm:py-10">
       <div className="max-w-2xl">
         <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-sindoor">
-          <BookOpen className="h-3.5 w-3.5 text-sindoor" />
+          <BookOpen className="h-3.5 w-3.5 shrink-0 text-sindoor" />
           நம்ம மரபு · கலைஞர் கதைகள் · Living Cultural Heritage
         </p>
-        <h1 className="mt-1 font-serif text-4xl font-bold text-earth">
+        <h1 className="mt-1 font-serif text-2xl font-bold text-earth sm:text-4xl">
           nammaMarabu Artisan Stories &amp; Lineages
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-stone-600">
@@ -41,20 +41,20 @@ export default function ArtisanStoriesPage() {
       ) : (
         <div className="space-y-6">
           {stories.map((s) => (
-            <Card key={s.id} className="p-6 sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stone-100 pb-4">
-                <div className="flex items-center gap-4">
+            <Card key={s.id} className="p-4 sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-4 sm:gap-4">
+                <div className="flex items-center gap-3.5 sm:gap-4">
                   <img
                     src={s.profiles?.avatar_url || DEFAULT_AVATAR_IMAGE}
                     alt={s.profiles?.full_name}
-                    className="h-16 w-16 rounded-2xl object-cover"
+                    className="h-14 w-14 shrink-0 rounded-2xl object-cover sm:h-16 sm:w-16"
                   />
-                  <div>
-                    <h2 className="font-serif text-2xl font-bold text-stone-900">
+                  <div className="min-w-0">
+                    <h2 className="font-serif text-xl font-bold text-stone-900 sm:text-2xl">
                       {s.profiles?.full_name}
                     </h2>
-                    <p className="text-sm font-semibold text-terracotta">{s.craft_specialization}</p>
-                    <p className="mt-1 flex items-center gap-3 text-xs text-stone-500">
+                    <p className="text-xs font-semibold text-terracotta sm:text-sm">{s.craft_specialization}</p>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500">
                       <span className="flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5 text-terracotta" />
                         {[s.village, s.district, s.state].filter(Boolean).join(', ')}

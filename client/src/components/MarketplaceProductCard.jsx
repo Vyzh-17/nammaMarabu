@@ -61,8 +61,8 @@ export default function MarketplaceProductCard({ product }) {
         <button
           type="button"
           onClick={handleWishlist}
-          className={`absolute right-3 top-3 rounded-full p-2 shadow-sm transition ${
-            isSaved ? 'bg-rose-600 text-white' : 'bg-white/90 text-stone-700 hover:bg-white'
+          className={`absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm transition ${
+            isSaved ? 'bg-rose-600 text-white' : 'bg-white/95 text-stone-700 hover:bg-white'
           }`}
           aria-label="Toggle wishlist"
         >
@@ -70,10 +70,10 @@ export default function MarketplaceProductCard({ product }) {
         </button>
       </Link>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-start justify-between gap-2">
-          <Link to={`/products/${product.id}`} className="flex-1">
-            <h3 className="font-serif text-lg font-semibold leading-snug text-stone-900 group-hover:text-terracotta">
+          <Link to={`/products/${product.id}`} className="min-w-0 flex-1">
+            <h3 className="font-serif text-base font-semibold leading-snug text-stone-900 group-hover:text-terracotta sm:text-lg">
               {product.translated_name}
             </h3>
           </Link>
@@ -125,7 +125,7 @@ export default function MarketplaceProductCard({ product }) {
               type="button"
               disabled={!product.is_available || product.stock_quantity < 1}
               onClick={handleAddToCart}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-terracotta px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-terracotta-dark disabled:opacity-40"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl bg-terracotta px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-terracotta-dark disabled:opacity-40"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               <span>Add</span>

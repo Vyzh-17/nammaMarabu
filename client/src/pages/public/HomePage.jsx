@@ -30,47 +30,47 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="space-y-14 pb-14">
+    <div className="space-y-10 pb-10 sm:space-y-14 sm:pb-14">
       {/* Tamil Kolam & Jharokha Heritage Hero */}
       <section className="relative overflow-hidden border-b-2 border-sindoor/15 bg-gradient-to-br from-[#FBF4E7] via-[#F6E8CE] to-[#EED9B7]">
         <div className="kolam-bg pointer-events-none absolute inset-0 opacity-[0.09]" />
 
-        <div className="pointer-events-none absolute -right-20 -top-20 opacity-[0.12]">
-          <KolamLogo variant="raw" className="h-[380px] w-[380px]" />
+        <div className="pointer-events-none absolute -right-24 -top-24 opacity-[0.1] sm:-right-20 sm:-top-20 sm:opacity-[0.12]">
+          <KolamLogo variant="raw" className="h-[240px] w-[240px] sm:h-[380px] sm:w-[380px]" />
         </div>
-        <div className="pointer-events-none absolute -bottom-24 -left-20 opacity-[0.08]">
+        <div className="pointer-events-none absolute -bottom-24 -left-20 hidden opacity-[0.08] sm:block">
           <KolamLogo variant="raw" className="h-[280px] w-[280px]" />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-sindoor/25 bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sindoor shadow-sm">
-              <KolamLogo variant="raw" className="h-4 w-4" />
-              <span>வணக்கம் · नमस्ते · নমস্কার · All-India Craft Bazaar</span>
+        <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 py-7 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:py-16">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-7">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-sindoor/25 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-sindoor shadow-sm sm:gap-2.5 sm:px-4 sm:text-[11px]">
+              <KolamLogo variant="raw" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+              <span className="truncate">வணக்கம் · नमस्ते · All-India Craft Bazaar</span>
             </div>
 
-            <h1 className="font-serif text-4xl font-bold leading-[1.12] tracking-tight text-earth sm:text-5xl">
+            <h1 className="font-serif text-[28px] font-bold leading-[1.15] tracking-tight text-earth sm:text-5xl sm:leading-[1.12]">
               From India&apos;s Villages to Your Home —{' '}
               <span className="text-sindoor">Namma Marabu</span> Heritage Crafts
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-stone-800">
+            <p className="max-w-xl text-sm leading-relaxed text-stone-800 sm:text-base">
               Born in Tamil Nadu for all of Bharat, nammaMarabu (நம்ம மரபு) connects rural
               potters, handloom weavers, woodcarvers, and metalcraft masters from every Indian
               state directly with buyers—backed by verified government cards and multilingual AI.
             </p>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
               <Link
                 to="/marketplace"
-                className="inline-flex items-center gap-2 rounded-xl bg-sindoor px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-maroon"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-sindoor px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-maroon sm:px-6"
               >
                 <span>Explore Craft Bazaar</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/map"
-                className="inline-flex items-center gap-2 rounded-xl border border-sindoor/30 bg-white px-5 py-3 text-sm font-semibold text-sindoor shadow-sm hover:bg-khadi"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sindoor/30 bg-white px-5 py-3 text-sm font-semibold text-sindoor shadow-sm hover:bg-khadi"
               >
                 <Compass className="h-4 w-4" />
                 <span>Nearby Artisans Map</span>
@@ -79,22 +79,22 @@ export default function HomePage() {
           </div>
 
           {/* Arched Heritage Craft Showcase */}
-          <div className="grid grid-cols-12 items-end gap-3.5 lg:col-span-5">
+          <div className="grid grid-cols-12 items-end gap-2.5 sm:gap-3.5 lg:col-span-5">
             <div className="col-span-7">
-              <div className="overflow-hidden rounded-t-[130px] rounded-b-2xl border-2 border-sindoor/30 bg-white p-1.5 shadow-xl">
+              <div className="overflow-hidden rounded-t-[84px] rounded-b-2xl border-2 border-sindoor/30 bg-white p-1 shadow-xl sm:rounded-t-[130px] sm:p-1.5">
                 <img
                   src={HERO_POTS_IMAGE}
                   alt="Handmade Indian earthenware pots"
-                  className="aspect-[4/5] w-full rounded-t-[120px] rounded-b-xl object-cover"
+                  className="aspect-[4/5] w-full rounded-t-[76px] rounded-b-xl object-cover sm:rounded-t-[120px]"
                 />
               </div>
             </div>
-            <div className="col-span-5 space-y-3">
-              <div className="overflow-hidden rounded-t-[80px] rounded-b-2xl border-2 border-sindoor/30 bg-white p-1 shadow-lg">
+            <div className="col-span-5 space-y-2.5 sm:space-y-3">
+              <div className="overflow-hidden rounded-t-[56px] rounded-b-2xl border-2 border-sindoor/30 bg-white p-1 shadow-lg sm:rounded-t-[80px]">
                 <img
                   src={HERO_WEAVER_IMAGE}
                   alt="Traditional handloom weaver"
-                  className="aspect-[3/4] w-full rounded-t-[72px] rounded-b-xl object-cover"
+                  className="aspect-[3/4] w-full rounded-t-[50px] rounded-b-xl object-cover sm:rounded-t-[72px]"
                 />
               </div>
               <div className="overflow-hidden rounded-2xl border-2 border-sindoor/30 bg-white p-1 shadow-lg">
@@ -136,16 +136,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 sm:space-y-14 sm:px-6">
         {/* Craft Categories */}
         {categories.length > 0 && (
-          <section className="space-y-6">
+          <section className="space-y-4 sm:space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-widest text-sindoor">
                   கைவினை மரபு · Heritage Craft Traditions
                 </p>
-                <h2 className="mt-1 font-serif text-3xl font-bold text-earth">
+                <h2 className="mt-1 font-serif text-2xl font-bold text-earth sm:text-3xl">
                   Shop by Craft Tradition
                 </h2>
               </div>
@@ -154,7 +154,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {categories.map((cat) => (
                 <Link
                   key={cat.id}
@@ -168,8 +168,8 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-3.5">
-                    <h3 className="font-serif text-base font-bold text-earth group-hover:text-sindoor">
+                  <div className="p-2.5 sm:p-3.5">
+                    <h3 className="font-serif text-sm font-bold text-earth group-hover:text-sindoor sm:text-base">
                       {cat.name}
                     </h3>
                     <p className="mt-0.5 line-clamp-1 text-[11px] text-stone-600">
@@ -185,13 +185,13 @@ export default function HomePage() {
         <KolamDivider label="நம்ம மரபு · Handcrafted Heritage" />
 
         {/* Featured Handmade Products */}
-        <section className="space-y-6">
+        <section className="space-y-4 sm:space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-widest text-sindoor">
                 புதிய படைப்புகள் · Direct from Village Workshops
               </p>
-              <h2 className="mt-1 font-serif text-3xl font-bold text-earth">
+              <h2 className="mt-1 font-serif text-2xl font-bold text-earth sm:text-3xl">
                 Featured Handmade Treasures
               </h2>
             </div>
@@ -217,13 +217,13 @@ export default function HomePage() {
         {stories.length > 0 && (
           <>
             <KolamDivider label="கலைஞர் மரபு · Artisan Parampara" />
-            <section className="space-y-6">
+            <section className="space-y-4 sm:space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-widest text-sindoor">
                     கலைஞர் கதைகள் · Living Heritage
                   </p>
-                  <h2 className="mt-1 font-serif text-3xl font-bold text-earth">
+                  <h2 className="mt-1 font-serif text-2xl font-bold text-earth sm:text-3xl">
                     Stories Behind the Hands
                   </h2>
                 </div>

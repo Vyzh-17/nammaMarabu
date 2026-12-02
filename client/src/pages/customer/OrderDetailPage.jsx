@@ -40,15 +40,15 @@ export default function OrderDetailPage() {
           <p className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">
             Order Progress
           </p>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-5 gap-1 sm:gap-2">
             {STEPS.map((st, idx) => (
-              <div key={st} className="text-center">
+              <div key={st} className="min-w-0 text-center">
                 <div
                   className={`mx-auto h-2.5 rounded-full ${
                     idx <= stepIdx ? 'bg-terracotta' : 'bg-stone-200'
                   }`}
                 />
-                <span className="mt-1 block text-[11px] font-semibold capitalize text-stone-700">
+                <span className="mt-1 block truncate text-[9px] font-semibold capitalize text-stone-700 sm:text-[11px]">
                   {st}
                 </span>
               </div>

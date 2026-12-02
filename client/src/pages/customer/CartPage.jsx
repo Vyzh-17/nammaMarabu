@@ -57,10 +57,10 @@ export default function CartPage() {
                 p.product_images?.[0]?.image_url ||
                 DEFAULT_PRODUCT_IMAGE;
               return (
-                <Card key={item.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
-                  <div className="flex items-center gap-4">
-                    <img src={img} alt={p.translated_name} className="h-20 w-20 rounded-xl object-cover" />
-                    <div>
+                <Card key={item.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <div className="flex items-center gap-3.5 sm:gap-4">
+                    <img src={img} alt={p.translated_name} className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20" />
+                    <div className="min-w-0">
                       <Link to={`/products/${p.id}`} className="font-serif text-base font-bold text-stone-900 hover:text-terracotta">
                         {p.translated_name}
                       </Link>
@@ -73,12 +73,12 @@ export default function CartPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-between gap-3 border-t border-stone-100 pt-3 sm:border-0 sm:pt-0">
                     <div className="flex items-center rounded-xl border border-stone-300">
                       <button
                         type="button"
                         onClick={() => item.quantity > 1 && updateQty(item.id, item.quantity - 1)}
-                        className="px-3 py-1.5 text-sm font-bold"
+                        className="min-h-[38px] px-3 py-1.5 text-sm font-bold"
                       >
                         -
                       </button>
@@ -86,7 +86,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => updateQty(item.id, item.quantity + 1)}
-                        className="px-3 py-1.5 text-sm font-bold"
+                        className="min-h-[38px] px-3 py-1.5 text-sm font-bold"
                       >
                         +
                       </button>
@@ -94,9 +94,11 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
-                      className="text-rose-600 hover:text-rose-700"
+                      className="inline-flex min-h-[38px] items-center gap-1 rounded-xl px-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                      aria-label="Remove item"
                     >
                       <Trash2 className="h-4 w-4" />
+                      <span className="sm:hidden">Remove</span>
                     </button>
                   </div>
                 </Card>

@@ -61,20 +61,40 @@ export default function DashboardLayout({ title, roleLabel, navItems }) {
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-3.5 sm:px-8">
-          <div>
-            <h1 className="font-serif text-xl font-bold text-stone-900">{title}</h1>
-            <p className="text-xs text-stone-500">
-              Signed in as <span className="font-semibold text-stone-800">{profile?.full_name}</span> ({profile?.email})
-            </p>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="space-y-3 border-b border-stone-200 bg-white px-4 py-3.5 sm:px-8">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="truncate font-serif text-lg font-bold text-stone-900 sm:text-xl">{title}</h1>
+              <p className="truncate text-xs text-stone-500">
+                Signed in as <span className="font-semibold text-stone-800">{profile?.full_name}</span> ({profile?.email})
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+              <Link
+                to="/marketplace"
+                className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-stone-700"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Shop</span>
+              </Link>
+              <button
+                type="button"
+                onClick={logout}
+                className="inline-flex items-center justify-center rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600"
+                title="Sign Out"
+                aria-label="Sign Out"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 lg:hidden">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 lg:hidden">
             {navItems.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
-                className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold ${
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold ${
                   location.pathname === to ? 'bg-stone-900 text-white' : 'bg-sand text-stone-700'
                 }`}
               >

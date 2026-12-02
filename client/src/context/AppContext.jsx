@@ -125,7 +125,7 @@ export function AppProvider({ children }) {
       {children}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl px-4 py-3 text-xs font-semibold text-white shadow-lg transition ${
+          className={`fixed bottom-20 left-4 right-4 z-50 rounded-xl px-4 py-3 text-center text-xs font-semibold text-white shadow-lg transition md:bottom-5 md:left-auto md:right-5 md:max-w-sm md:text-left ${
             toast.type === 'error'
               ? 'bg-rose-600'
               : toast.type === 'success'

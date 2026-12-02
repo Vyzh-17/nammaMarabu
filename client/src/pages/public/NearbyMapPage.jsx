@@ -79,14 +79,14 @@ export default function NearbyMapPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto max-w-7xl space-y-5 px-3.5 py-5 sm:space-y-6 sm:px-6 sm:py-8">
+      <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
         <div>
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-terracotta">
             <Compass className="h-3.5 w-3.5" />
             PostGIS Geospatial Discovery
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-stone-900">
+          <h1 className="mt-1 font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
             Nearby Verified Artisans &amp; Public Workshops
           </h1>
         </div>
@@ -170,17 +170,17 @@ export default function NearbyMapPage() {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <InteractiveMap
             artisans={artisans}
             selectedId={selected?.id}
             onSelectArtisan={setSelected}
-            heightClass="h-[500px]"
+            heightClass="h-[290px] sm:h-[380px] lg:h-[500px]"
           />
         </div>
 
-        <div className="flex h-[500px] flex-col gap-3 overflow-y-auto pr-1 lg:col-span-5">
+        <div className="flex flex-col gap-3 lg:col-span-5 lg:h-[500px] lg:overflow-y-auto lg:pr-1">
           {loading ? (
             <div className="h-36 animate-pulse rounded-2xl bg-sand" />
           ) : artisans.length === 0 ? (

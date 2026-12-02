@@ -64,26 +64,26 @@ export default function ArtisanProfilePage() {
   ].filter((b) => b.text && b.text.trim());
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
-      <Card className="p-6 sm:p-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <div className="mx-auto max-w-7xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-8">
+      <Card className="p-4 sm:p-8">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
-            <div className="flex flex-wrap items-start gap-4">
+            <div className="flex flex-wrap items-start gap-3.5 sm:gap-4">
               <img
                 src={user.avatar_url || DEFAULT_AVATAR_IMAGE}
                 alt={user.full_name}
-                className="h-20 w-20 rounded-2xl border border-stone-200 object-cover"
+                className="h-16 w-16 shrink-0 rounded-2xl border border-stone-200 object-cover sm:h-20 sm:w-20"
               />
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="font-serif text-3xl font-bold text-stone-900">{user.full_name}</h1>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <h1 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">{user.full_name}</h1>
                   <Badge variant={artisan.verification_status === 'verified' ? 'success' : 'warning'}>
                     <ShieldCheck className="h-3.5 w-3.5" />
                     {artisan.verification_status === 'verified' ? 'Verified Artisan' : artisan.verification_status}
                   </Badge>
                 </div>
-                <p className="mt-1 text-base font-semibold text-terracotta">{artisan.craft_specialization}</p>
-                <div className="mt-2 flex flex-wrap gap-4 text-xs text-stone-600">
+                <p className="mt-1 text-sm font-semibold text-terracotta sm:text-base">{artisan.craft_specialization}</p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-stone-600">
                   <span className="flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-terracotta" />
                     {[artisan.village, artisan.town, artisan.district, artisan.state].filter(Boolean).join(', ')}

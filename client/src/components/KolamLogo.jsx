@@ -54,7 +54,7 @@ export function KolamLogo({ className = 'h-10 w-10', variant = 'badge' }) {
   }
 
   return (
-    <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#8C1D13] via-[#6E140B] to-[#4A0D07] p-1.5 shadow-md ring-2 ring-amber-500/50">
+    <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#8C1D13] via-[#6E140B] to-[#4A0D07] p-1.5 shadow-md ring-2 ring-amber-500/50 sm:h-11 sm:w-11">
       {svg}
     </div>
   );
@@ -62,17 +62,17 @@ export function KolamLogo({ className = 'h-10 w-10', variant = 'badge' }) {
 
 export function KolamDivider({ label }) {
   return (
-    <div className="flex items-center justify-center gap-4 py-2">
+    <div className="flex items-center justify-center gap-2.5 py-2 sm:gap-4">
       <div className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-sindoor/35 to-sindoor/70" />
-      <div className="flex items-center gap-2.5 rounded-full border border-sindoor/20 bg-white/80 px-4 py-1 shadow-sm">
-        <span className="h-1.5 w-1.5 rounded-full bg-sindoor" />
-        <KolamLogo variant="raw" className="h-5 w-5" />
+      <div className="flex max-w-full items-center gap-2 rounded-full border border-sindoor/20 bg-white/85 px-3 py-1 shadow-sm sm:gap-2.5 sm:px-4">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sindoor" />
+        <KolamLogo variant="raw" className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
         {label && (
-          <span className="font-serif text-xs font-bold uppercase tracking-[0.16em] text-sindoor">
+          <span className="truncate font-serif text-[10px] font-bold uppercase tracking-[0.1em] text-sindoor sm:text-xs sm:tracking-[0.16em]">
             {label}
           </span>
         )}
-        <span className="h-1.5 w-1.5 rounded-full bg-sindoor" />
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sindoor" />
       </div>
       <div className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-sindoor/35 to-sindoor/70" />
     </div>
