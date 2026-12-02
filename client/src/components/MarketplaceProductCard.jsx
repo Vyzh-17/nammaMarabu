@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Heart, MapPin, ShieldCheck, ShoppingBag, Star } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { DEFAULT_PRODUCT_IMAGE } from '../lib/assets';
 
 export default function MarketplaceProductCard({ product }) {
   const { profile, wishlistIds, toggleWishlist, addToCart, notify } = useApp();
@@ -11,7 +12,7 @@ export default function MarketplaceProductCard({ product }) {
   const primaryImg =
     images.find((i) => i.is_primary)?.image_url ||
     images[0]?.image_url ||
-    '/uploads/samples/pottery-pot.jpg';
+    DEFAULT_PRODUCT_IMAGE;
   const artisan = product.artisan_profiles || {};
   const artisanName = artisan.profiles?.full_name || 'Verified Artisan';
   const isSaved = wishlistIds.has(product.id);

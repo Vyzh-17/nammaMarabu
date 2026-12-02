@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Award, BookOpen, MapPin, ShieldCheck } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { Badge, Card } from '../../components/ui/Primitives';
+import { DEFAULT_AVATAR_IMAGE } from '../../lib/assets';
 
 export default function ArtisanStoriesPage() {
   const [stories, setStories] = useState([]);
@@ -44,7 +45,7 @@ export default function ArtisanStoriesPage() {
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stone-100 pb-4">
                 <div className="flex items-center gap-4">
                   <img
-                    src={s.profiles?.avatar_url || '/uploads/samples/artisan-potter.jpg'}
+                    src={s.profiles?.avatar_url || DEFAULT_AVATAR_IMAGE}
                     alt={s.profiles?.full_name}
                     className="h-16 w-16 rounded-2xl object-cover"
                   />

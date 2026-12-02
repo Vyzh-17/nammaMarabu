@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
+import { DEFAULT_AVATAR_IMAGE, DEFAULT_PRODUCT_IMAGE } from '../../lib/assets';
 import { Badge, Button, Card } from '../../components/ui/Primitives';
 
 export default function ProductDetailPage() {
@@ -40,7 +41,7 @@ export default function ProductDetailPage() {
       setProduct(data.product);
       setReviews(data.reviews || []);
       const imgs = data.product?.product_images || [];
-      const primary = imgs.find((i) => i.is_primary)?.image_url || imgs[0]?.image_url || '/uploads/samples/pottery-pot.jpg';
+      const primary = imgs.find((i) => i.is_primary)?.image_url || imgs[0]?.image_url || DEFAULT_PRODUCT_IMAGE;
       setActiveImage(primary);
     } catch (err) {
       notify(err.message, 'error');
@@ -300,7 +301,7 @@ export default function ProductDetailPage() {
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <img
-                  src={artisanUser.avatar_url || '/uploads/samples/artisan-potter.jpg'}
+                  src={artisanUser.avatar_url || DEFAULT_AVATAR_IMAGE}
                   alt={artisanUser.full_name}
                   className="h-12 w-12 rounded-full object-cover"
                 />

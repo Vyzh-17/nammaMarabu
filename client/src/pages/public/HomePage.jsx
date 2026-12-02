@@ -4,6 +4,13 @@ import { ArrowRight, BookOpen, Compass, Languages, ShieldCheck } from 'lucide-re
 import { apiFetch } from '../../lib/api';
 import MarketplaceProductCard from '../../components/MarketplaceProductCard';
 import { KolamDivider, KolamLogo } from '../../components/KolamLogo';
+import {
+  DEFAULT_AVATAR_IMAGE,
+  DEFAULT_PRODUCT_IMAGE,
+  HERO_AJRAKH_IMAGE,
+  HERO_POTS_IMAGE,
+  HERO_WEAVER_IMAGE,
+} from '../../lib/assets';
 
 export default function HomePage() {
   const [categories, setCategories] = useState([]);
@@ -76,8 +83,8 @@ export default function HomePage() {
             <div className="col-span-7">
               <div className="overflow-hidden rounded-t-[130px] rounded-b-2xl border-2 border-sindoor/30 bg-white p-1.5 shadow-xl">
                 <img
-                  src="/uploads/samples/hero-pots.jpg"
-                  alt="Handmade clay pots"
+                  src={HERO_POTS_IMAGE}
+                  alt="Handmade Indian earthenware pots"
                   className="aspect-[4/5] w-full rounded-t-[120px] rounded-b-xl object-cover"
                 />
               </div>
@@ -85,14 +92,14 @@ export default function HomePage() {
             <div className="col-span-5 space-y-3">
               <div className="overflow-hidden rounded-t-[80px] rounded-b-2xl border-2 border-sindoor/30 bg-white p-1 shadow-lg">
                 <img
-                  src="/uploads/samples/artisan-weaver.jpg"
+                  src={HERO_WEAVER_IMAGE}
                   alt="Traditional handloom weaver"
                   className="aspect-[3/4] w-full rounded-t-[72px] rounded-b-xl object-cover"
                 />
               </div>
               <div className="overflow-hidden rounded-2xl border-2 border-sindoor/30 bg-white p-1 shadow-lg">
                 <img
-                  src="/uploads/samples/textiles-ajrakh.jpg"
+                  src={HERO_AJRAKH_IMAGE}
                   alt="Hand block-printed textile"
                   className="aspect-square w-full rounded-xl object-cover"
                 />
@@ -156,7 +163,7 @@ export default function HomePage() {
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-sand">
                     <img
-                      src={cat.image_url || '/uploads/samples/pottery-pot.jpg'}
+                      src={cat.image_url || DEFAULT_PRODUCT_IMAGE}
                       alt={cat.name}
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                     />
@@ -233,7 +240,7 @@ export default function HomePage() {
                   >
                     <div className="flex items-center gap-3.5">
                       <img
-                        src={s.profiles?.avatar_url || '/uploads/samples/artisan-potter.jpg'}
+                        src={s.profiles?.avatar_url || DEFAULT_AVATAR_IMAGE}
                         alt={s.profiles?.full_name}
                         className="h-14 w-14 rounded-full border-2 border-sindoor/40 object-cover"
                       />

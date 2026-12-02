@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { KolamLogo } from '../components/KolamLogo';
+import { DEFAULT_AVATAR_IMAGE } from '../lib/assets';
 
 export default function PublicLayout() {
   const { profile, cart, systemHealth, logout } = useApp();
@@ -111,7 +112,7 @@ export default function PublicLayout() {
                   className="flex items-center gap-2 rounded-xl bg-[#5B120C] px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#8C1D13]"
                 >
                   <img
-                    src={profile.avatar_url || '/uploads/samples/artisan-potter.jpg'}
+                    src={profile.avatar_url || DEFAULT_AVATAR_IMAGE}
                     alt={profile.full_name}
                     className="h-5 w-5 rounded-full border border-white/80 object-cover"
                   />

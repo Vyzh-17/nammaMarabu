@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { apiFetch } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
+import { DEFAULT_AVATAR_IMAGE } from '../../lib/assets';
 import { Button, Card, Input, Textarea } from '../../components/ui/Primitives';
 import InteractiveMap from '../../components/InteractiveMap';
 
@@ -77,7 +78,7 @@ export default function ArtisanEditProfilePage() {
       <Card className="p-6 space-y-4">
         <div className="flex flex-wrap items-center gap-4">
           <img
-            src={profile?.avatar_url || '/uploads/samples/artisan-potter.jpg'}
+            src={profile?.avatar_url || DEFAULT_AVATAR_IMAGE}
             alt={profile?.full_name}
             className="h-16 w-16 rounded-2xl object-cover"
           />

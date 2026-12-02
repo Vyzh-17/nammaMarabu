@@ -4,6 +4,7 @@ import { Compass, MapPin, Navigation, Search, ShieldCheck, Store } from 'lucide-
 import { apiFetch } from '../../lib/api';
 import InteractiveMap from '../../components/InteractiveMap';
 import { Badge, Card } from '../../components/ui/Primitives';
+import { DEFAULT_PRODUCT_IMAGE } from '../../lib/assets';
 
 const HUBS = [
   { label: 'All India', lat: null, lng: null },
@@ -250,7 +251,7 @@ export default function NearbyMapPage() {
           </div>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {selectedProducts.map((p) => {
-              const img = p.product_images?.[0]?.image_url || '/uploads/samples/pottery-pot.jpg';
+              const img = p.product_images?.[0]?.image_url || DEFAULT_PRODUCT_IMAGE;
               return (
                 <Link
                   key={p.id}

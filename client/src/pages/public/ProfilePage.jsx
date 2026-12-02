@@ -16,6 +16,7 @@ import {
 import { useApp } from '../../context/AppContext';
 import { apiFetch } from '../../lib/api';
 import { Badge, Card } from '../../components/ui/Primitives';
+import { DEFAULT_AVATAR_IMAGE } from '../../lib/assets';
 
 import CustomerProfilePage from '../customer/CustomerProfilePage';
 import MyOrdersPage from '../customer/MyOrdersPage';
@@ -88,7 +89,7 @@ export default function ProfilePage() {
           <div className="flex items-center gap-4">
             <label className="group relative cursor-pointer" title="Change profile photo">
               <img
-                src={profile?.avatar_url || '/uploads/samples/artisan-potter.jpg'}
+                src={profile?.avatar_url || DEFAULT_AVATAR_IMAGE}
                 alt={profile?.full_name}
                 className="h-20 w-20 rounded-2xl border border-stone-200 object-cover"
               />

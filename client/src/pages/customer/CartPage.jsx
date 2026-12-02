@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
+import { DEFAULT_PRODUCT_IMAGE } from '../../lib/assets';
 import { Button, Card } from '../../components/ui/Primitives';
 
 export default function CartPage() {
@@ -54,7 +55,7 @@ export default function CartPage() {
               const img =
                 p.product_images?.find((i) => i.is_primary)?.image_url ||
                 p.product_images?.[0]?.image_url ||
-                '/uploads/samples/pottery-pot.jpg';
+                DEFAULT_PRODUCT_IMAGE;
               return (
                 <Card key={item.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
                   <div className="flex items-center gap-4">

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, Trash2 } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
+import { DEFAULT_PRODUCT_IMAGE } from '../../lib/assets';
 import { Button, Card } from '../../components/ui/Primitives';
 
 export default function WishlistPage() {
@@ -26,7 +27,7 @@ export default function WishlistPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((w) => {
             const p = w.products || {};
-            const img = p.product_images?.[0]?.image_url || '/uploads/samples/pottery-pot.jpg';
+            const img = p.product_images?.[0]?.image_url || DEFAULT_PRODUCT_IMAGE;
             return (
               <Card key={w.id} className="overflow-hidden">
                 <img src={img} alt={p.translated_name} className="aspect-[4/3] w-full object-cover" />

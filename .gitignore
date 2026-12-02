@@ -2,6 +2,7 @@ node_modules/
 dist/
 client/dist/
 .env
-server/uploads/*
-!server/uploads/samples/
+vercel.json
+supabase/
+server/uploads/
 *.log

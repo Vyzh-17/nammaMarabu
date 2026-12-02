@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Award, MapPin, Send, ShieldCheck, Star } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
+import { DEFAULT_AVATAR_IMAGE } from '../../lib/assets';
 import { Badge, Button, Card } from '../../components/ui/Primitives';
 import MarketplaceProductCard from '../../components/MarketplaceProductCard';
 import InteractiveMap from '../../components/InteractiveMap';
@@ -69,7 +70,7 @@ export default function ArtisanProfilePage() {
           <div className="space-y-4 lg:col-span-8">
             <div className="flex flex-wrap items-start gap-4">
               <img
-                src={user.avatar_url || '/uploads/samples/artisan-potter.jpg'}
+                src={user.avatar_url || DEFAULT_AVATAR_IMAGE}
                 alt={user.full_name}
                 className="h-20 w-20 rounded-2xl border border-stone-200 object-cover"
               />
