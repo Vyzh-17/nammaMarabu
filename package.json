@@ -1,0 +1,17 @@
+{
+  "name": "artisanconnect",
+  "version": "2.0.0",
+  "description": "ArtisanConnect - AI-Powered Multilingual Ecommerce Marketplace for Rural Artisans (Supabase + Razorpay)",
+  "main": "server/index.js",
+  "scripts": {
+    "server": "node server/index.js",
+    "server:dev": "node --watch server/index.js",
+    "client": "npm --prefix client run dev",
+    "dev": "concurrently -k -n API,WEB -c terracotta,cyan \"npm run server:dev\" \"npm run client\"",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "setup:check": "node server/scripts/verifySetup.js",
+    "test:api": "node server/tests/api.test.js"
+  },
+  "license": "MIT"
+}
